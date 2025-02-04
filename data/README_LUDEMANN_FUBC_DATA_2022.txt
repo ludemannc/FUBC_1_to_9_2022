@@ -74,6 +74,8 @@ DATA & FILE OVERVIEW
 		Coello, F., T. Decorte, I. Janssens, S. Mortier, J. Sardans, J. Penuelas and T. Verdonck (2024). 
 		Global Crop-Specific Fertilization Dataset from 1961-2019.
 
+		An error in the Country_tables.xlsx file for Belgium was also rectified. 
+
 
 METHODOLOGICAL INFORMATION
 
