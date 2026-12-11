@@ -7,6 +7,9 @@
 ##As validation of the latest survey data, the script also provide a comparison in total nutrient consumption by country based on the latest FUBC survey
 ##data and data exported from the IFASTAT database (https://www.ifastat.org/databases/plant-nutrition).
 
+#To commit large files you need to install Git Large File Storage which is explained at: https://youtu.be/fctmfKcc_Fs
+
+
 #This script was written in R version 4.1.0 with a 64-bit computer.
 
 #Libraries----
@@ -24,6 +27,7 @@ df <- read_csv("./data/FUBC_9_raw_data.csv") #Latest fertilizer use by crop (FUB
 IFA_Regions <- read_csv("./data/IFA_Regions.csv") #Information on International Fertilizer Associations (IFA) world Regions by country.
 FUBC_1_to_8_data <- read_csv("./data/FUBC_1_to_8_data.csv") #Historic fertilizer use by crop data (FUBC 1-8). This is a mixture of FAO/IFA and IFA publications that were manually converted to machine readable format by Cameron Ludemann.
 IFASTAT_data <- read_csv("./data/IFADATA_Plant_Nutrition_query.csv") #IFA data on total nutrients applied as inorganic fertilizer by country. Used for validation. Details for how these data were exported from the IFA website are included at the top of the file. 
+
 
 #Tidy data frames----
 #Create columns with internationally recognized country names, codes and regions. 
@@ -323,7 +327,18 @@ FUBC_1_to_9_data <- Country_name_change (FUBC_1_to_9_data,FUBC_1_to_9_data$Count
 FUBC_1_to_9_data$Original_country_name_in_FUBC_report <- ifelse(FUBC_1_to_9_data$Original_country_name_in_FUBC_report=="CÃ´te d'Ivoire","Cote d'Ivoire",FUBC_1_to_9_data$Original_country_name_in_FUBC_report)
 FUBC_1_to_9_data$Country <- ifelse(FUBC_1_to_9_data$Country=="Ivoire","Cote d'Ivoire",FUBC_1_to_9_data$Country)
 FUBC_1_to_9_data$Country <- ifelse(FUBC_1_to_9_data$Country=="kiye","Turkey",FUBC_1_to_9_data$Country)
-FUBC_1_to_9_data$Country <- ifelse(FUBC_1_to_9_data$Country=="Lao","Lao People’s Democratic Republic",FUBC_1_to_9_data$Country)
+FUBC_1_to_9_data$Country <- ifelse(FUBC_1_to_9_data$Country=="Lao","Lao People’s Democratic Republic",FUBC_1_to_9_data$Country)   
+
+################################################################################
+#December 2026
+#Note there were some variance in UN country names in the Country row. The following code rectifies this. 
+FUBC_1_to_9_data$Country1 <- countrycode(FUBC_1_to_9_data$ISO3_code, 
+                                    origin = 'iso3c', destination = 'un.name.en') 
+
+#Preferentially use updated country1 info and if this is not available then revert to original country name
+FUBC_1_to_9_data <- FUBC_1_to_9_data |> 
+  mutate(Country1=coalesce(Country1, Country)) |> 
+  select(-Country1)
 
 #Save as csv file. ----
 write.csv(FUBC_1_to_9_data,"./results/FUBC_1_to_9_data.csv",row.names= FALSE)
