@@ -1,4 +1,3 @@
-Parameter,Description,Format,Units
-Country,"Country name based on official United Nations English name, with the exception that references to Belgium-Luxembourg were converted to 'Belgium', and China, Taiwan was converted to China, Taiwan",,
-ISO3_code,The 3-letter ISO3 United Nations code to signify country or region. ,,
-Region_IFA,"Region, based on the International Fertilizer Association (IFA) list of aggregate countries and regions",,
+version https://git-lfs.github.com/spec/v1
+oid sha256:d0cfddbea8e789fc5d7cca614acd1b7e54215a6af89cf8d47941df2c6eedb88b
+size 446
